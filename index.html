@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>両大震災 写真整理マニュアル（26期）</title>
+<style>
+  :root {
+    --bg: #fffaf0;
+    --card: #ffffff;
+    --ink: #3b3226;
+    --muted: #7a6c5a;
+    --line: #eadfca;
+    --accent: #f08a24;
+    --accent-soft: #fff0dc;
+    --blue: #2f7fd1;
+    --blue-soft: #e6f2fd;
+    --green: #2e9b6a;
+    --green-soft: #e4f6ec;
+    --red: #d6544a;
+    --red-soft: #fdecea;
+    --yellow-soft: #fff6c9;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.85; font-size: 16px;
+  }
+  a { color: var(--blue); }
+  header.hero {
+    background: linear-gradient(135deg, #ffd9a8 0%, #ffeccd 55%, #fff6df 100%);
+    padding: 36px 20px 28px; border-bottom: 1px solid var(--line);
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  .hero .wrap { padding: 0; }
+  .hero small { color: var(--muted); display: block; margin-bottom: 6px; }
+  .hero h1 { margin: 0 0 8px; font-size: 1.7rem; line-height: 1.4; }
+  .hero p { margin: 4px 0; color: var(--muted); }
+  .legend { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9rem; }
+  nav.toc {
+    position: sticky; top: 0; z-index: 10; background: rgba(255,250,240,.96);
+    border-bottom: 1px solid var(--line); backdrop-filter: blur(4px);
+  }
+  nav.toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px; white-space: nowrap; }
+  nav.toc a {
+    text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+    padding: 4px 12px; border-radius: 999px; font-size: .88rem;
+  }
+  nav.toc a:hover { background: var(--accent-soft); }
+  main { padding: 20px 0 60px; }
+  section { margin: 28px 0; }
+  h2 {
+    font-size: 1.35rem; margin: 0 0 14px; padding-left: 12px; border-left: 6px solid var(--accent);
+  }
+  h3 { font-size: 1.08rem; margin: 22px 0 8px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 18px; margin: 12px 0; box-shadow: 0 1px 3px rgba(120,90,40,.06);
+  }
+  .tag {
+    display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 999px;
+    padding: 1px 9px; margin: 0 2px; vertical-align: middle; line-height: 1.6;
+  }
+  .tag.decided { background: var(--green-soft); color: var(--green); }
+  .tag.proposal { background: var(--blue-soft); color: var(--blue); }
+  .tag.open { background: var(--red-soft); color: var(--red); }
+  .tag.who { background: var(--accent-soft); color: #b55f0a; }
+  .flow { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .flow li {
+    counter-increment: s; position: relative; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 16px 14px 64px; margin: 12px 0;
+  }
+  .flow li::before {
+    content: counter(s); position: absolute; left: 16px; top: 14px; width: 36px; height: 36px;
+    border-radius: 50%; background: linear-gradient(135deg, #ffb35c, var(--accent)); color: #fff;
+    font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .flow .title { font-weight: 700; display: block; }
+  .flow .meta { color: var(--muted); font-size: .9rem; }
+  .tablewrap { overflow-x: auto; margin: 10px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .95rem; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #fff3df; font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+  .btn {
+    display: inline-block; background: var(--blue); color: #fff; text-decoration: none; padding: 8px 16px;
+    border-radius: 10px; font-weight: 700; font-size: .93rem; border: none; cursor: pointer; font-family: inherit;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.sub { background: var(--card); color: var(--blue); border: 1px solid var(--blue); }
+  .filename {
+    font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 1.05rem; background: #fff; border: 1px dashed var(--accent);
+    border-radius: 10px; padding: 10px 14px; display: inline-block; margin: 6px 0;
+  }
+  .filename .a { color: #b55f0a; font-weight: 700; }
+  .filename .b { color: var(--blue); font-weight: 700; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 10px 0; }
+  .choice { border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); background: var(--card); }
+  .choice.g { background: var(--green-soft); border-color: #bfe6cf; }
+  .choice.b { background: var(--blue-soft); border-color: #c5def5; }
+  .choice.r { background: #f3f0ea; border-color: var(--line); }
+  .choice > strong:first-child { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  ul, ol { padding-left: 1.4em; margin: 6px 0; }
+  li { margin: 3px 0; }
+  .note { background: var(--yellow-soft); border-radius: 12px; padding: 10px 14px; margin: 12px 0; font-size: .95rem; }
+  .warn { background: var(--red-soft); border-radius: 12px; padding: 10px 14px; margin: 12px 0; font-size: .95rem; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px; margin: 12px 0; }
+  details > summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+  details[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .prompt {
+    background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 10px;
+    padding: 10px 14px; margin: 8px 0; white-space: pre-wrap;
+  }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 24px 16px 40px; }
+  @media print {
+    nav.toc, .btn { display: none; }
+    body { background: #fff; font-size: 13px; }
+    header.hero { background: #fff; }
+    details { border: 1px solid #ccc; }
+    details > * { display: block; }
+    section { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <small>全国曹洞宗青年会 26期 広報委員会</small>
+    <h1>両大震災 写真整理マニュアル</h1>
+    <p>『阪神・淡路大震災及び東日本大震災復興支援活動記録集』の写真を、番号をつけて整理し、台帳に記録し、各担当者が掲載先を選ぶまでの手順です。</p>
+    <p>更新日：2026年12月7日</p>
+    <div class="legend">
+      <span class="tag decided">決定</span> 決まっていること
+      <span class="tag open">未決</span> これから決めること
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <div class="wrap">
+    <a href="#flow">1 全体の流れ</a>
+    <a href="#places">2 場所とリンク</a>
+    <a href="#roles">3 担当と期限</a>
+    <a href="#rules">4 ルール</a>
+    <a href="#steps">5 手順の詳細</a>
+    <a href="#pc">6 信行用</a>
+    <a href="#faq">7 困ったとき・質問</a>
+    <a href="#open">8 未決のこと</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="flow">
+  <h2>1 全体の流れ</h2>
+  <ol class="flow">
+    <li>
+      <span class="title">提供された写真を、Dropboxに追加する（今までどおり）</span>
+      <span class="meta"><span class="tag who">追加した人</span> 事務局・広報委員など ／ 場所：Dropbox ／ 成果物：各団体の写真（原本）</span>
+    </li>
+    <li>
+      <span class="title">リネームと、台帳への入力（AIを使う）</span>
+      <span class="meta"><span class="tag who">信行</span> 場所：信行のPC ／ 成果物：番号つきの写真と、台帳の追加行</span>
+    </li>
+    <li>
+      <span class="title">Driveに反映する</span>
+      <span class="meta"><span class="tag who">信行</span> 場所：Google Drive ／ 成果物：Driveの写真と、台帳</span>
+    </li>
+    <li>
+      <span class="title">写真の選別と、台帳への入力</span>
+      <span class="meta"><span class="tag who">担当者</span>（「3 担当と期限」の表） 場所：Driveの両大震災台帳 ／ 成果物：「掲載」の選択と、HP用コメント</span>
+    </li>
+    <li>
+      <span class="title">集約・公開前の確認</span>
+      <span class="meta"><span class="tag who">信行・竹田委員長</span> 場所：Driveの両大震災台帳 ／ 成果物：掲載先ごとの一覧</span>
+    </li>
+  </ol>
+  <div class="note">
+    作業は、<strong>Google Driveで行う</strong>のが前提です。Dropboxには、Driveのフォルダへのショートカットが入っています。
+  </div>
+</section>
+
+<section id="places">
+  <h2>2 場所とリンク</h2>
+  <div class="card">
+    <h3 style="margin-top:0">Dropbox <span class="tag who">原本の置き場</span></h3>
+    <p>26期「阪神・淡路大震災及び東日本大震災復興支援活動記録集」/ ①写真<br>
+       提供された写真の追加先です。Driveへのショートカットが入っています。ここでは、<strong>名前の変更・移動・削除をしません</strong>。</p>
+    <div class="links">
+      <a class="btn" href="https://www.dropbox.com/home/26%E6%9C%9F%E3%80%8C%E9%98%AA%E7%A5%9E%E3%83%BB%E6%B7%A1%E8%B7%AF%E5%A4%A7%E9%9C%87%E7%81%BD%E5%8F%8A%E3%81%B3%E6%9D%B1%E6%97%A5%E6%9C%AC%E5%A4%A7%E9%9C%87%E7%81%BD%E5%BE%A9%E8%88%88%E6%94%AF%E6%8F%B4%E6%B4%BB%E5%8B%95%E8%A8%98%E9%8C%B2%E9%9B%86%E3%80%8D/%E2%91%A0%E5%86%99%E7%9C%9F" target="_blank" rel="noopener">Dropboxを開く</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Google Drive（作業用） <span class="tag decided">決定</span></h3>
+    <p>作業は、ここで行います。<strong>阪神・淡路大震災と東日本大震災が、分かれて</strong>いればよい、とのことです。</p>
+    <div class="links">
+      <a class="btn" href="https://drive.google.com/drive/folders/1lyLw8qf_LmBfPyZoMxR8rg8xoaH3PHA9" target="_blank" rel="noopener">Driveの作業用フォルダを開く</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">両大震災台帳（Googleスプレッドシート） <span class="tag decided">正本</span></h3>
+    <p>台帳の正本です。作業を共有するため、<strong>Drive上で作業し、ダウンロードして手元で編集しません</strong>。担当者が、ここに入力します。</p>
+    <div class="links">
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1kYcr6khnvZDHCqE86q2XjtCJCTa-TVV2/" target="_blank" rel="noopener">両大震災台帳を開く</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">信行のPC（作業フォルダと「作業台帳」）</h3>
+    <p>リネームの作業場所です。「作業台帳」は、<strong>続き番号を管理するための台帳</strong>で、担当者は使いません。担当者の入力（掲載・HP用コメント）は、Driveの台帳だけにあります。</p>
+  </div>
+</section>
+
+<section id="roles">
+  <h2>3 担当と期限</h2>
+  <p>担当は「責任者」のイメージです。広報委員の全員が確認します（会長）。</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>対象</th><th>掲載の選別</th><th>HP用コメント</th><th>期限</th></tr></thead>
+      <tbody>
+        <tr><td>阪神・淡路大震災</td><td>本田（広報委員。まずは広報で選別）</td><td>菅事務局長・会長</td><td>12/10まで（目安）。まず阪神・淡路から整理し、公開する</td></tr>
+        <tr><td>東日本大震災（宮城曹青様ご提供の分）</td><td>貴心副会長（写真の選定・内容）</td><td>貴心副会長</td><td>12月末まで。お一人でなくてもよい。画角が似た写真が多い</td></tr>
+        <tr><td>東日本大震災（その他の提供分）</td><td>仙石（広報委員）</td><td>仙石（選別者が作成。竹田・信行がフォロー。確認は会長・事務局長）</td><td>12月末まで（宮城の分と同じ）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>12月中旬から、HPの開設を進めます（告知済み）。まず阪神・淡路大震災を整理して公開します。</li>
+    <li>HP用コメントの文体・文字数と、HPの公開前の確認は、基本的に<strong>会長と事務局長</strong>が行います。</li>
+    <li>全体の取りまとめ：信行・竹田委員長。</li>
+  </ul>
+</section>
+
+<section id="rules">
+  <h2>4 ルール</h2>
+
+  <h3>ファイル名 <span class="tag decided">決定</span></h3>
+  <div>
+    <span class="filename"><span class="a">hanshin0001</span>_<span class="b">19950117</span>.jpg</span>
+    <span class="filename"><span class="a">higashinihon0001</span>_<span class="b">20110311</span>.jpg</span>
+  </div>
+  <ul>
+    <li><span style="color:#b55f0a;font-weight:700">通し番号4桁</span>＋<span style="color:#2f7fd1;font-weight:700">年月日8桁</span>です。不明な部分は、小文字のxにします（例：199501xx、xxxxxxxx）。</li>
+    <li>通し番号は<strong>固定ID</strong>です。災害ごとに、日付の古い順で初回に付けたら、あとは振り直しません。追加分は、末尾に続けて付けます。欠番は、そのままです。</li>
+    <li>日付順の並べ替えは、スプレッドシートで行います。</li>
+    <li>旧ファイル名は、台帳に残します（Dropboxの既存リンクは、リネームで切れます）。</li>
+  </ul>
+
+  <h3>年月日の書き方（台帳）</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>状況</th><th>台帳の年月日</th><th>ファイル名の日付</th></tr></thead>
+      <tbody>
+        <tr><td>日付が分かる</td><td>2011/03/29</td><td>20110329</td></tr>
+        <tr><td>月日が不明</td><td>2011/不明</td><td>2011xxxx</td></tr>
+        <tr><td>年も不明、または2年にまたがる</td><td>不明</td><td>xxxxxxxx</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>台帳の列（12列）</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>列</th><th>列名</th><th>入力する人</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>ファイル名</td><td>AI</td><td>新しいファイル名（固定ID）</td></tr>
+        <tr><td>2</td><td>年月日</td><td>AI</td><td>フォルダ名・説明資料から。不明は「不明」</td></tr>
+        <tr><td>3</td><td>活動場所</td><td>AI</td><td>県・市・施設など</td></tr>
+        <tr><td>4</td><td>内容</td><td>AI</td><td>炊き出し・慰霊碑供養など</td></tr>
+        <tr><td>5</td><td>HP用コメント（説明）</td><td><strong>担当者</strong>（阪神・淡路は、菅事務局長・会長）</td><td>「掲載」が「ギャラリー・SNS」の写真だけ入力。資料集・除外は、入力しない</td></tr>
+        <tr><td>6</td><td>掲載</td><td><strong>担当者</strong></td><td>選択：ギャラリー・SNS／資料集／除外</td></tr>
+        <tr><td>7</td><td>提供団体</td><td>AI</td><td>提供した団体（例：福島県曹洞宗青年会）</td></tr>
+        <tr><td>8</td><td>備考</td><td>AI・担当者</td><td>補足。除外した理由も、ここに1行</td></tr>
+        <tr><td>9</td><td>災害種別</td><td>AI</td><td>阪神・淡路大震災／東日本大震災</td></tr>
+        <tr><td>10</td><td>旧ファイル名</td><td>AI</td><td>リネーム前の名前</td></tr>
+        <tr><td>11</td><td>元フォルダ（整理前）</td><td>AI</td><td>リネーム前の場所</td></tr>
+        <tr><td>12</td><td>確認事項</td><td>AI・担当者</td><td>日付・場所・提供者など、確認が要ること</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">担当者が入力するのは、主に<strong>5列目（HP用コメント）</strong>と<strong>6列目（掲載）</strong>です。そのほかの列は、信行がAIで入力します。</div>
+
+  <h3>「掲載」の選び方</h3>
+  <div class="grid3">
+    <div class="choice g">
+      <strong>ギャラリー・SNS</strong>
+      HP『般若』のギャラリーページ（両震災あわせて<strong>最大100枚前後</strong>。震災ごとに枚数をそろえる必要はない）と、SNS連載で使う写真。<br>
+      <span class="tag decided">HP用コメント：入力する</span>
+    </div>
+    <div class="choice b">
+      <strong>資料集</strong>
+      HPの資料集に載せる写真。枚数は<strong>無制限</strong>。ただし、<strong>似た画角の写真は弾きます</strong>。<br>
+      <span class="tag open" style="background:#fff;color:#7a6c5a">HP用コメント：入力しない</span>
+    </div>
+    <div class="choice r">
+      <strong>除外</strong>
+      使わない写真。<strong>削除はしません</strong>。理由を、備考に1行書きます<br>
+      <span class="tag open" style="background:#fff;color:#7a6c5a">HP用コメント：入力しない</span>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <h2>5 手順の詳細</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0">手順1　提供された写真を、Dropboxに追加する <span class="tag who">追加した人</span></h3>
+    <ul>
+      <li>各団体から提供された写真・映像・説明資料（PDFなど）は、今までどおり、Dropboxに追加します。</li>
+      <li>団体ごとにフォルダを分けます（例：福島曹青様ご提供）。説明資料は、同じフォルダに入れます。</li>
+      <li>原本は、名前を変えない・移動しない・削除しないでください。</li>
+      <li>追加したら、信行に連絡します。Driveへの共有は、信行が、整理のあとに行います（手順3）。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">手順2　AIを使って、リネームと台帳への入力 <span class="tag who">信行</span></h3>
+    <p>詳しくは「6 信行用」を見てください。ここでは、概要だけを書きます。</p>
+    <ul>
+      <li>新しい写真を、信行のPCにダウンロードします。</li>
+      <li>作業台帳の続き番号から、ルールに従って、仕分けとリネームを行います。</li>
+      <li>作業台帳に、追加行（Driveの台帳と同じ12列）を足します。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">手順3　Driveに反映する <span class="tag who">信行</span></h3>
+    <ul>
+      <li>写真は、手作業で、Driveの作業用フォルダ（阪神・淡路大震災／東日本大震災）に、アップロードします。</li>
+      <li>台帳は、作業台帳の追加行を、<strong>コピーして、Driveの台帳の下部（末尾）に貼り付けます</strong>。台帳全体の上書きはしません。担当者の入力を消さないためです。</li>
+      <li>貼り付ける前に：Driveの台帳の最後の番号が、作業台帳の追加前の最後の番号と同じか、確認します。</li>
+      <li>貼り付けたあと：行数と、番号の連続を確認します。「掲載」の列が空であることも確認します。</li>
+      <li>担当者に、番号の範囲を連絡します（例：「追加：higashinihon2034〜2456（福島曹青様ご提供）」）。</li>
+    </ul>
+  </div>
+
+  <div class="card" style="border-color:#f5c98f;background:#fffdf7">
+    <h3 style="margin-top:0">手順4　写真を選別する <span class="tag who">各担当者</span></h3>
+    <p>Driveの写真を見て、両大震災台帳（Googleスプレッドシート）の、<strong>自分の担当の行</strong>に入力します。次の順番で進めます。</p>
+    <ol>
+      <li><strong>まず、除外するものを選びます。</strong>台帳の「掲載」を「除外」にするだけです。<strong>画像そのものは、削除しません（削除はNG）</strong>。理由を、備考に1行書きます。</li>
+      <li><strong>残ったものの中から、ギャラリー・SNS用か、資料集用かを選びます。</strong></li>
+      <li><strong>「HP用コメント（説明）」は、分かる範囲で入れていきます</strong>（ギャラリー・SNSの写真だけ。資料集・除外は入力しません）。最終確認は、事務局長または会長が行います。</li>
+    </ol>
+    <p>阪神・淡路のHP用コメントは、菅事務局長・会長が入力します。</p>
+    <h3>除外しなければいけない写真</h3>
+    <ul>
+      <li><strong>著名人が映っているもの</strong>。</li>
+    </ul>
+    <h3>選ぶときの目安</h3>
+    <ul>
+      <li>似た画角の写真は、1枚に絞ります（特に資料集。宮城の分は、似た写真が多い）。</li>
+      <li>確認すること：被災された方の写り込み／僧侶の写り込み／提供元の記載／画質・ピンぼけ／同じ場面の似た写真。</li>
+    </ul>
+    <p><strong>期限：</strong>阪神・淡路は12/10まで（目安）。宮城の分は、12月末まで。</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">手順5　集約と、公開前の確認 <span class="tag who">信行・竹田委員長</span></h3>
+    <ul>
+      <li>「掲載」が空の行がないか、確認します。</li>
+      <li>掲載先ごとの件数を、まとめます（ギャラリーは、両震災あわせて最大100枚前後）。</li>
+      <li>HP用コメントの最終確認：事務局長または会長が行います。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="pc">
+  <h2>6 信行用：このPCでの作業と、AIへの依頼</h2>
+  <details>
+    <summary>ひらく（信行の作業。手順2・3の詳細）</summary>
+
+    <h3>このPCでの作業（3つ）</h3>
+    <ol>
+      <li>Dropboxに新しい写真が共有されたら、このPCの「①写真」に、<strong>ダウンロード</strong>します（説明資料も）。</li>
+      <li><strong>作業台帳</strong>（①写真/両大震災写真台帳.xlsx）の続き番号から、ルールに従って、<strong>仕分けとリネーム</strong>を行います（AIに依頼）。</li>
+      <li>写真は、<strong>手作業でDriveにアップロード</strong>します。台帳は、作業台帳の追加行を、Driveの台帳の下部に<strong>コピー＆貼り付け</strong>します。</li>
+    </ol>
+
+    <h3>AIが行うこと</h3>
+    <ol>
+      <li>写真の枚数・形式・重複を確認する。</li>
+      <li>フォルダ名・説明資料から、年月日・活動場所・内容を読み取る。</li>
+      <li>新しいファイル名（通し番号は、末尾に続けて付ける）に変えて、災害別のフォルダへ移す。</li>
+      <li>作業台帳に、追加行を足す（Driveの台帳と同じ12列。「掲載」とHP用コメントは空）。「行事ごとのまとめ」にも、行を足す。</li>
+      <li>更新前の作業台帳のバックアップと、整理記録CSV（元のパス→現在のパス）を残す。</li>
+      <li>判断した点は、「確認事項」に書く。</li>
+    </ol>
+    <p><strong>信行が確認すること：</strong>枚数が合っているか／確認事項を読む／台帳の追加行の先頭と末尾／番号に抜けがないか。</p>
+
+    <h3>依頼文のひな形</h3>
+    <div class="prompt" id="prompt-text">新しく提供写真が追加されました。①写真/○○様ご提供 を、これまでのルールで、作業台帳の続き番号から仕分けてください。作業台帳は、Driveの台帳と同じ12列（『掲載』の列あり）にそろえてください。</div>
+    <button class="btn sub" type="button" id="copy-btn">依頼文をコピー</button>
+    <span id="copy-msg" style="margin-left:8px;color:#2e9b6a;font-weight:700"></span>
+
+    <h3>AIが守ること</h3>
+    <ul>
+      <li>通し番号は、末尾に続けて付ける。振り直さない。</li>
+      <li>実行の前に、計画（件数・番号の範囲・日付の扱い）を確認し、衝突がないことを確かめる。</li>
+      <li>作業台帳は、更新前のバックアップを残してから、追加行を足す。整理記録CSVも残す。</li>
+      <li>写真は、削除しない。写真ではないファイルや、重複は、「除外ファイル」に移し、理由を台帳に書く。</li>
+      <li>日付が分からないときは、「不明」と「x」を使う。推測した場合は、「確認事項」に書く。</li>
+      <li>空になった元フォルダは、削除してよい（ファイルが残っていないことを確認してから）。</li>
+    </ul>
+
+    <h3>AIにさせないこと</h3>
+    <ul>
+      <li>掲載の判断（ギャラリー・SNS／資料集／除外）。担当者が選ぶ。</li>
+      <li>HP用コメントの入力。担当者が書く。</li>
+    </ul>
+
+    <div class="note">2026年12月7日時点の最後の通し番号：阪神 0177、東日本 2456（福島曹青様ご提供の分まで）。次は、阪神 0178、東日本 2457 から付けます。</div>
+  </details>
+</section>
+
+<section id="faq">
+  <h2>7 困ったとき・よくある質問</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>状況</th><th>対応</th></tr></thead>
+      <tbody>
+        <tr><td>日付が分からない</td><td>年月日は「不明」、ファイル名は「xxxxxxxx」。年だけ分かれば「2014/不明」、ファイル名は「2014xxxx」</td></tr>
+        <tr><td>2年にまたがる（例：2012〜13年）</td><td>年月日は「不明」。備考に、期間を書く</td></tr>
+        <tr><td>同じ写真が重複していた</td><td>除外ファイルに移し、理由を書く。元の名前のまま残す</td></tr>
+        <tr><td>写真ではないファイルがあった</td><td>除外ファイルに移す（削除しない）</td></tr>
+        <tr><td>番号を振り直したくなった</td><td>振り直さない（固定ID）。並べ替えは、スプレッドシートで</td></tr>
+        <tr><td>間違えてリネームした</td><td>整理記録CSV（元のパス→現在のパス）で、元に戻せる</td></tr>
+        <tr><td>台帳が壊れた（Drive上）</td><td>Googleスプレッドシートの「変更履歴」から、元の状態に戻す。作業台帳が壊れたときは、更新前のバックアップから戻す</td></tr>
+        <tr><td>担当者の入力と、追加行がぶつかる</td><td>台帳全体は上書きせず、末尾に追加行だけを貼る（手順3）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>よくある質問（2026年12月7日に出た質問）</h3>
+  <div class="card">
+    <p><strong>Q. 写真を追加するときは、Dropboxに追加すればよいか。Driveにも共有するのは、誰か。</strong></p>
+    <p>A. 写真の追加は、今までどおり、Dropboxに入れてください。追加したら、信行に連絡します。信行がAIで番号をつけて整理し、まとめてDriveに入れます（通し番号が重ならないようにするため）。追加した人が、Driveにも入れる必要はありません。</p>
+  </div>
+  <div class="card">
+    <p><strong>Q. 追加した写真のファイル名の変更は、各自でやってよいか。作業する内容は、両大震災台帳でよいか。</strong></p>
+    <p>A. ファイル名は、各自で変えないでください（通し番号は固定IDで、信行がAIで付けます）。担当者の作業は、Driveの両大震災台帳への入力です（掲載・HP用コメント・備考・確認事項）。</p>
+  </div>
+  <div class="card">
+    <p><strong>Q. 台帳をダウンロードして、作業してよいか。</strong></p>
+    <p>A. いいえ。作業を共有するため、Drive上で作業します（ダウンロードして、手元で編集しません）。</p>
+  </div>
+</section>
+
+<section id="open">
+  <h2>8 まだ決まっていないこと</h2>
+  <ul>
+    <li>いまのところ、未決の項目はありません。</li>
+  </ul>
+  <p>2026年12月7日に決まったこと：Driveのフォルダは、阪神・淡路大震災と東日本大震災が分かれていればよい。台帳の正本はDrive（ダウンロードして編集しない）。HP用コメントの文体・文字数と、HPの公開前の確認は、基本的に会長と事務局長が行う。</p>
+</section>
+
+<section id="history">
+  <details>
+    <summary>更新履歴</summary>
+    <ul>
+      <li>2026-12-07：初版（3つの手順を、マニュアルにした）。</li>
+      <li>2026-12-07：会長のコメントを反映（作業はDriveで行う／掲載は、ギャラリー最大100枚前後と、資料集は無制限／阪神・淡路を先に整理し12/10まで／HP用コメントは菅事務局長・会長／宮城は貴心副会長で12月末まで）。</li>
+      <li>2026-12-07：本人・会長の確認を反映（阪神・淡路の掲載選別は本田／福島曹青様ご提供の分はDriveに共有済み／Driveのフォルダは災害別でよい／台帳の正本はDrive／東日本その他の担当者はこれから／HP用コメントと公開前の確認は会長・事務局長）。</li>
+      <li>2026-12-07：このPCでの作業を反映（ダウンロード→作業台帳の続き番号から仕分け→手作業でDriveにアップロードし、台帳は下部にコピペ）。作業台帳を、Driveと同じ12列にした。</li>
+      <li>2026-12-07：HP版（このファイル）を作成。</li>
+      <li>2026-12-07：本人の指示を反映（東日本の掲載選別は仙石〔広報委員〕／SNS連載の画像確認の未決項目を削除／「案」の表示をすべて外した）。</li>
+      <li>2026-12-07：本人の指示を反映（選別は「除外→ギャラリー・SNSか資料集か→HP用コメントは分かる範囲で」の順／除外は台帳のみで画像は削除しない／最終確認は事務局長または会長／「千石」を「仙石」に訂正／「会長・12/7」の注記を削除）。</li>
+      <li>2026-12-07：本人の指示を反映（除外しなければいけない写真のルールを追加：著名人が映っているもの）。</li>
+      <li>2026-12-07：本人の指示を反映（東日本・その他のHP用コメントは、選別者の仙石が作成／竹田・信行がフォロー／確認は会長・事務局長／「まだ決まっていないこと」は、なしになった／HP版の「掲載の選び方」の改行の乱れを修正）。</li>
+    </ul>
+  </details>
+</section>
+
+</main>
+
+<footer>全国曹洞宗青年会 26期 広報委員会 ／ 両大震災 写真整理マニュアル ／ 2026年12月7日 版</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy-btn');
+  var msg = document.getElementById('copy-msg');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var text = document.getElementById('prompt-text').innerText;
+    function done(ok) {
+      msg.textContent = ok ? 'コピーしました' : 'コピーできませんでした。文章を選んで、コピーしてください';
+      setTimeout(function () { msg.textContent = ''; }, 3000);
+    }
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok);
+      }
+    } catch (e) { done(false); }
+  });
+})();
+</script>
+</body>
+</html>
